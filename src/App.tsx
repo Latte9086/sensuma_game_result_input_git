@@ -296,7 +296,7 @@ export default function App() {
           {draft.correctionOf && <p className="notice">訂正はスタッフ確認待ちとして送信されます。</p>}
           {startggMode && match ? (
             <section className="card">
-              <h2>{draft.player1} vs {draft.player2}</h2>
+              <h2 className="matchup"><span>{draft.player1}</span><small>vs</small><span>{draft.player2}</span></h2>
               <p className="muted">{[match.phase, match.pool, match.round, 'BO' + draft.bestOf].filter(Boolean).join(' · ')}</p>
               {match.completed && <div className="notice existing-result">
                 <strong>入力済み{match.score && ' · ' + match.score}</strong>
@@ -345,7 +345,7 @@ export default function App() {
               </div>
               <fieldset>
                 <legend>勝者</legend>
-                <div className="choices">
+                <div className="choices winner-choices">
                   {(['P1', 'P2'] as const).map((side, i) => (
                     <button type="button" key={side} aria-pressed={entry.winner === side} onClick={() => updateGame(index, { winner: side })}>{names[i]}</button>
                   ))}
